@@ -1,74 +1,75 @@
-"""Praca domowa po bloku 1.
+"""Praca domowa po bloku 2.
 
-1. Wyszukiwanie w OrderFlow. Uzupełnij szukaj_liniowo oraz zbuduj_indeks.
-   Identyfikatory w danych są unikalne. Porównaj pojedyncze wyszukanie
-   i serię zapytań z identyfikatorami trafionymi oraz brakującymi.
-   W komentarzu porównaj koszt pesymistyczny wyszukiwań liniowych
-   z przeciętnym kosztem podejścia ze słownikiem, wraz z budową indeksu.
+1. OrderFlow. Posortuj wszystkie rekordy z próbki według daty utworzenia
+   rosnąco, a przy remisie według ID rosnąco. Daty są zapisane w formacie
+   RRRR-MM-DD. Użyj własnego sortowania przez wstawianie. Zwróć
+   (posortowana_kopia, liczba_porownan), licząc tak jak na lekcji 2.
+   Porównaj ten sam zestaw w porządku rosnącym i odwróconym.
+   W komentarzu zapisz liczbę porównań dla obu wejść.
 
-2. Lista dwukierunkowa. Uzupełnij usun_wezel. Funkcja otrzymuje istniejący
-   węzeł z listy, aktualizuje odnośniki sąsiadów i zwraca głowę po operacji.
-   Sprawdź usunięcie głowy oraz środka na osobnych listach.
+2. Programowanie dynamiczne. Można pokonać 1 lub 2 stopnie na krok.
+   Uzupełnij sposoby(n) dla całkowitego n >= 0. Zapisuj wyniki
+   rekurencji w słowniku należącym do jednego wywołania funkcji.
+   Dla 0 stopni istnieje jeden sposób, czyli brak kroków.
+   Na kartce rozpisz drzewo wywołań prostej rekurencji dla n = 5
+   i zaznacz powtarzające się podproblemy.
 
 Sprawdzanie: python praca_domowa.py
 """
 
 import unittest
 
-from lekcja_3_haszowanie import ZAMOWIENIA
+
+ZAMOWIENIA = [
+    {"id": "ORD-0003", "data_utworzenia": "2026-11-20", "status": "PAID"},
+    {"id": "ORD-0002", "data_utworzenia": "2026-11-18", "status": "NEW"},
+    {"id": "ORD-0004", "data_utworzenia": "2026-11-18", "status": "PAID"},
+    {"id": "ORD-0001", "data_utworzenia": "2026-11-21", "status": "CANCELLED"},
+]
 
 
-def szukaj_liniowo(zamowienia, identyfikator):
-    """Zwróć zamówienie o podanym ID lub None."""
-    raise NotImplementedError("Uzupełnij funkcję szukaj_liniowo.")
+def sortuj_zamowienia(zamowienia):
+    raise NotImplementedError("Uzupełnij sortowanie zamówień.")
 
 
-def zbuduj_indeks(zamowienia):
-    """Zwróć słownik mapujący ID na całe zamówienie."""
-    raise NotImplementedError("Uzupełnij funkcję zbuduj_indeks.")
+def sposoby(n):
+    pamiec = {0: 1, 1: 1}
+
+    def policz(k):
+        raise NotImplementedError("Wykorzystaj pamięć podproblemów.")
+
+    return policz(n)
 
 
-def usun_wezel(head, wezel):
-    raise NotImplementedError("Uzupełnij funkcję usun_wezel.")
+class TestZamowien(unittest.TestCase):
+    def test_daty_i_remis(self):
+        dane = ZAMOWIENIA.copy()
+        wynik, _ = sortuj_zamowienia(dane)
+        self.assertEqual(
+            [rekord["id"] for rekord in wynik],
+            ["ORD-0002", "ORD-0004", "ORD-0003", "ORD-0001"],
+        )
+        self.assertEqual(dane, ZAMOWIENIA)
+        self.assertIsNot(wynik, dane)
 
-
-def przykladowa_lista():
-    a = {"value": 4, "prev": None, "next": None}
-    b = {"value": 9, "prev": a, "next": None}
-    c = {"value": 12, "prev": b, "next": None}
-    a["next"], b["next"] = b, c
-    return a, b, c
-
-
-class TestIndeksu(unittest.TestCase):
-    def test_wyszukiwanie_i_brak_wyniku(self):
-        indeks = zbuduj_indeks(ZAMOWIENIA)
-        for zamowienie in ZAMOWIENIA:
-            identyfikator = zamowienie["id"]
-            with self.subTest(identyfikator=identyfikator):
-                self.assertEqual(szukaj_liniowo(ZAMOWIENIA, identyfikator), zamowienie)
-                self.assertEqual(indeks[identyfikator], zamowienie)
-        self.assertIsNone(szukaj_liniowo(ZAMOWIENIA, "ORD-9999"))
-        self.assertIsNone(indeks.get("ORD-9999"))
+    def test_porownania(self):
+        dane = [ZAMOWIENIA[i] for i in (1, 2, 0, 3)]
+        self.assertEqual(sortuj_zamowienia(dane), (dane, 3))
+        self.assertEqual(sortuj_zamowienia(dane[::-1]), (dane, 6))
 
     def test_puste_dane(self):
-        self.assertEqual(zbuduj_indeks([]), {})
-        self.assertIsNone(szukaj_liniowo([], "ORD-0001"))
+        self.assertEqual(sortuj_zamowienia([]), ([], 0))
 
 
-class TestListyDwukierunkowej(unittest.TestCase):
-    def test_usuniecie_glowy(self):
-        a, b, c = przykladowa_lista()
-        self.assertIs(usun_wezel(a, a), b)
-        self.assertIsNone(b["prev"])
-        self.assertIs(b["next"], c)
-        self.assertIs(c["prev"], b)
+class TestSchodow(unittest.TestCase):
+    def test_przypadki_bazowe(self):
+        self.assertEqual(sposoby(0), 1)
+        self.assertEqual(sposoby(1), 1)
 
-    def test_usuniecie_srodka(self):
-        a, b, c = przykladowa_lista()
-        self.assertIs(usun_wezel(a, b), a)
-        self.assertIs(a["next"], c)
-        self.assertIs(c["prev"], a)
+    def test_wieksze_wartosci(self):
+        self.assertEqual(sposoby(2), 2)
+        self.assertEqual(sposoby(5), 8)
+        self.assertEqual(sposoby(35), 14_930_352)
 
 
 if __name__ == "__main__":

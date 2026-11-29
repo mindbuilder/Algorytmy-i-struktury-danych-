@@ -1,0 +1,15 @@
+# Prezentacje i pliki tymczasowe pakietów biurowych
+*.ppt
+*.pptx
+*.pptm
+~$*
+.~lock.*#
+
+# Lokalne materiały dla prowadzącego we wszystkich blokach
+Dla_prowadzacego/
+*Dla prowadzącego/
+
+# Pliki generowane przez Pythona
+__pycache__/
+*.py[cod]
+/.venv/

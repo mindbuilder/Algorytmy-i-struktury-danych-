@@ -33,13 +33,13 @@ lista_dynamiczna.insert(0, 7)
 lista_jednokierunkowa = {"value": 7, "next": lista_jednokierunkowa}
 print("Lista dynamiczna:", lista_dynamiczna)
 print("Lista jednokierunkowa:", lista_jednokierunkowa)
-           
+
 
 def usun(head, cel):
     if head is None:
         return None
 
-    if head ["value"] ==cel:
+    if head["value"] == cel:
         return head["next"]
 
     poprzedni = head
@@ -48,15 +48,11 @@ def usun(head, cel):
     while aktualny is not None:
         if aktualny["value"] == cel:
             poprzedni["next"] = aktualny["next"]
-        return head
+            return head
 
         poprzedni = aktualny
         aktualny = aktualny["next"]
     return head
-
-
-def new_func():
-    raise NotImplementedError("Uzupełnij funkcję usun.")
 
 
 def zbuduj_liste(wartosci):

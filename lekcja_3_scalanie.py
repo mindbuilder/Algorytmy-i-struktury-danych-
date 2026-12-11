@@ -15,9 +15,28 @@ Sprawdzanie: python lekcja_3_scalanie.py
 
 import unittest
 
+# Quick Sort dla [7, 3, 5, 2, 5] z pivotem 5:
+# mniejsze: [3, 2]
+# rowne:    [5, 5]
+# wieksze:  [7]
+# Do dalszego sortowania potrzebne sa grupy mniejsze i wieksze.
 
 def scal(lewa, prawa):
-    raise NotImplementedError("Uzupełnij scalanie.")
+    wynik = []
+    indeks_lewy = 0
+    indeks_prawy = 0
+
+    while indeks_lewy < len(lewa) and indeks_prawy < len(prawa):
+        if lewa[indeks_lewy] <= prawa[indeks_prawy]:
+            wynik.append(lewa[indeks_lewy])
+            indeks_lewy += 1
+        else:
+            wynik.append(prawa[indeks_prawy])
+            indeks_prawy += 1
+
+    wynik.extend(lewa[indeks_lewy:])
+    wynik.extend(prawa[indeks_prawy:])
+    return wynik
 
 
 def sortuj_przez_scalanie(dane):

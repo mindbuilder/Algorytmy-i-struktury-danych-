@@ -13,12 +13,33 @@ Zadanie dodatkowe: prześledź pełne sortowanie przez wybieranie dla
 
 Sprawdzanie: python lekcja_2_sortowanie.py
 """
-
 import unittest
+
+# Sortowanie przez wybieranie dla [7, 3, 5, 2]:
+# stan poczatkowy: [7, 3, 5, 2]
+# po 1. przebiegu:  [2, 3, 5, 7]
+# po 2. przebiegu:  [2, 3, 5, 7]
+# po 3. przebiegu:  [2, 3, 5, 7]
 
 
 def sortuj_przez_wstawianie(dane):
-    raise NotImplementedError("Uzupełnij sortowanie przez wstawianie.")
+    wynik = dane.copy()
+    liczba_porownan = 0
+
+    for indeks in range(1, len(wynik)):
+        wstawiany = wynik[indeks]
+        pozycja = indeks
+
+        while pozycja > 0:
+            liczba_porownan += 1
+            if wynik[pozycja - 1] <= wstawiany:
+                break
+            wynik[pozycja] = wynik[pozycja - 1]
+            pozycja -= 1
+
+        wynik[pozycja] = wstawiany
+
+    return wynik, liczba_porownan
 
 
 class TestSortowania(unittest.TestCase):

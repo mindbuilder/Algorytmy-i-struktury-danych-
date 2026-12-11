@@ -23,7 +23,22 @@ def szukaj_liniowo(dane, cel):
 
 
 def szukaj_binarnie(dane, cel):
-    raise NotImplementedError("Uzupełnij wyszukiwanie binarne.")
+    lewy = 0
+    prawy = len(dane) - 1
+    sprawdzenia = 0
+
+    while lewy <= prawy:
+        srodek = (lewy + prawy) // 2
+        sprawdzenia += 1
+
+        if dane[srodek] == cel:
+            return srodek, sprawdzenia
+        if dane[srodek] < cel:
+            lewy = srodek + 1
+        else:
+            prawy = srodek - 1
+
+    return None, sprawdzenia
 
 
 class TestWyszukiwania(unittest.TestCase):

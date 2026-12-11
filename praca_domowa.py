@@ -27,16 +27,55 @@ ZAMOWIENIA = [
     {"id": "ORD-0001", "data_utworzenia": "2026-11-21", "status": "CANCELLED"},
 ]
 
+# Porównania dla zestawu uporządkowanego rosnąco: 3.
+# Porównania dla tego samego zestawu w porządku odwrotnym: 6.
+
 
 def sortuj_zamowienia(zamowienia):
-    raise NotImplementedError("Uzupełnij sortowanie zamówień.")
+    wynik = zamowienia.copy()
+    liczba_porownan = 0
+
+    for indeks in range(1, len(wynik)):
+        wstawiane = wynik[indeks]
+        pozycja = indeks
+
+        while pozycja > 0:
+            liczba_porownan += 1
+            aktualne = (
+                wynik[pozycja - 1]["data_utworzenia"],
+                wynik[pozycja - 1]["id"],
+            )
+            wstawiane_wartosc = (
+                wstawiane["data_utworzenia"],
+                wstawiane["id"],
+            )
+            if aktualne <= wstawiane_wartosc:
+                break
+            wynik[pozycja] = wynik[pozycja - 1]
+            pozycja -= 1
+
+        wynik[pozycja] = wstawiane
+
+    return wynik, liczba_porownan
 
 
 def sposoby(n):
     pamiec = {0: 1, 1: 1}
 
+    # Dla n = 5 prosta rekurencja rozwija:
+    # sposoby(5) -> sposoby(4) i sposoby(3)
+    # sposoby(4) -> sposoby(3) i sposoby(2)
+    # sposoby(3) -> sposoby(2) i sposoby(1)
+    # Podproblemy sposoby(3), sposoby(2) i sposoby(1) powtarzają się.
+
     def policz(k):
-        raise NotImplementedError("Wykorzystaj pamięć podproblemów.")
+        if k < 0:
+            raise ValueError("Liczba stopni musi być nieujemna.")
+        if k in pamiec:
+            return pamiec[k]
+
+        pamiec[k] = policz(k - 1) + policz(k - 2)
+        return pamiec[k]
 
     return policz(n)
 

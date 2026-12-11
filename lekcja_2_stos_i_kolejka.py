@@ -11,10 +11,35 @@ Sprawdzanie: python lekcja_2_stos_i_kolejka.py
 """
 
 import unittest
+from collections import deque
 
 
 def poprawne_nawiasy(tekst):
-    raise NotImplementedError("Uzupełnij funkcję poprawne_nawiasy.")
+    stos = []
+    pary = {")": "(", "]": "[", "}": "{"}
+
+    for znak in tekst:
+        if znak in ("(", "[", "{"):
+            stos.append(znak)
+        elif znak in pary:
+            if not stos or stos[-1] != pary[znak]:
+                return False
+            stos.pop()
+
+    return not stos
+
+
+def symuluj_kolejke():
+    kolejka = deque()
+    kolejka.append("A")
+    kolejka.append("B")
+    obsluzeni = [kolejka.popleft()]
+    kolejka.append("C")
+    obsluzeni.append(kolejka.popleft())
+    obsluzeni.append(kolejka.popleft())
+
+    # Kolejność obsługi: A, B, C. Stan końcowy kolejki: [].
+    return obsluzeni, list(kolejka)
 
 
 class TestNawiasow(unittest.TestCase):

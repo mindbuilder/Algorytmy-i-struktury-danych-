@@ -22,7 +22,13 @@ ZAMOWIENIA = [
 
 
 def policz_statusy(zamowienia):
-    raise NotImplementedError("Uzupełnij funkcję policz_statusy.")
+    licznik = {}
+
+    for zamowienie in zamowienia:
+        status = zamowienie["status"]
+        licznik[status] = licznik.get(status, 0) + 1
+
+    return licznik
 
 
 class TestRaportu(unittest.TestCase):

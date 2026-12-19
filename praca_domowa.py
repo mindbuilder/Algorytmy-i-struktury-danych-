@@ -28,15 +28,42 @@ ZAMOWIENIA = [
 ]
 
 
+# Dla wejścia rosnącego sortowanie wymaga 3 porównań, a dla odwróconego 6.
 def sortuj_zamowienia(zamowienia):
-    raise NotImplementedError("Uzupełnij sortowanie zamówień.")
+    wynik = zamowienia.copy()
+    porownania = 0
+
+    for i in range(1, len(wynik)):
+        zamowienie = wynik[i]
+        klucz = (zamowienie["data_utworzenia"], zamowienie["id"])
+        j = i - 1
+
+        while j >= 0:
+            porownania += 1
+            poprzedni_klucz = (
+                wynik[j]["data_utworzenia"],
+                wynik[j]["id"],
+            )
+            if poprzedni_klucz <= klucz:
+                break
+            wynik[j + 1] = wynik[j]
+            j -= 1
+
+        wynik[j + 1] = zamowienie
+
+    return wynik, porownania
 
 
 def sposoby(n):
+    if n < 0:
+        raise ValueError("Liczba stopni nie może być ujemna.")
+
     pamiec = {0: 1, 1: 1}
 
     def policz(k):
-        raise NotImplementedError("Wykorzystaj pamięć podproblemów.")
+        if k not in pamiec:
+            pamiec[k] = policz(k - 1) + policz(k - 2)
+        return pamiec[k]
 
     return policz(n)
 
